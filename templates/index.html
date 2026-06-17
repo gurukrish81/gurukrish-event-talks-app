@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BigQuery Release Notes Dispatcher</title>
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🚀</text></svg>">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Dashboard Header -->
+        <header>
+            <div class="logo-section">
+                <div class="logo-icon">🚀</div>
+                <div class="logo-text">
+                    <h1>BigQuery Release Notes</h1>
+                    <p>Track, filter, and share the latest Google Cloud updates</p>
+                </div>
+            </div>
+            
+            <div class="controls">
+                <div class="cache-info">
+                    Feed Synced:
+                    <span id="cache-time">Loading...</span>
+                </div>
+                
+                <button class="btn btn-primary" id="refresh-btn" aria-label="Refresh release notes">
+                    <div class="spinner" id="refresh-spinner"></div>
+                    <svg id="refresh-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/>
+                    </svg>
+                    <span>Refresh Feed</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Workspace Grid -->
+        <main class="main-grid">
+            <!-- Left Panel: Release Notes Stream -->
+            <section class="stream-panel">
+                <!-- Interactive Filters Bar -->
+                <div class="filters-bar">
+                    <span class="filters-label">Filter Updates:</span>
+                    <div id="filters-container" style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+                        <!-- Filter chips rendered dynamically by app.js -->
+                    </div>
+                </div>
+
+                <!-- Release Notes Timeline -->
+                <div id="timeline-container" class="timeline-section">
+                    <!-- Loading state rendered by default -->
+                    <div class="loading-state">
+                        <div class="loader-glow"></div>
+                        <div>
+                            <h3>Fetching BigQuery Release Notes</h3>
+                            <p style="color: var(--text-muted); margin-top: 0.5rem;">Connecting to Google Cloud feed...</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Right Panel: Sticky Tweet Composer -->
+            <aside class="sidebar">
+                <div class="composer-card">
+                    <h2 class="composer-title">
+                        <!-- Twitter Logo Icon -->
+                        <svg viewBox="0 0 24 24">
+                            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+                        </svg>
+                        Tweet Composer
+                    </h2>
+
+                    <!-- Empty State Placeholder -->
+                    <div id="composer-placeholder" class="composer-placeholder">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <rect x="3" y="3" width="18" height="18" rx="2" ry="2" stroke-width="2"/>
+                            <circle cx="8.5" cy="8.5" r="1.5" stroke-width="2"/>
+                            <polyline points="21 15 16 10 5 21" stroke-width="2"/>
+                        </svg>
+                        <p>Select updates from the list to start building a tweet summary.</p>
+                    </div>
+
+                    <!-- Editable Compose Form -->
+                    <div id="composer-form" class="composer-form">
+                        <div class="composer-textarea-wrapper">
+                            <textarea id="composer-textarea" class="composer-textarea" placeholder="Compose your tweet..."></textarea>
+                            <div id="char-counter" class="composer-counter">0/280</div>
+                        </div>
+
+                        <button class="btn btn-primary tweet-btn" id="tweet-btn">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+                            </svg>
+                            <span>Post Tweet</span>
+                        </button>
+                        
+                        <button class="btn clear-btn" id="clear-btn">
+                            <span>Clear Selection</span>
+                        </button>
+                    </div>
+                </div>
+            </aside>
+        </main>
+    </div>
+
+    <!-- Toast Notifications Container -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <!-- Custom JS -->
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
